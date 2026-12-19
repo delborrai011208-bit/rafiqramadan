@@ -5,13 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#9B72CF">
+  <link rel="manifest" href="/rafiqramadan/manifest.json">
   <title>رفيق رمضان | تثبيت التطبيق</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -23,7 +21,6 @@
       color: #49345F;
       padding: 20px;
     }
-
     .container {
       background: white;
       max-width: 420px;
@@ -33,64 +30,86 @@
       text-align: center;
       box-shadow: 0 8px 30px #9B72CF22;
     }
-
     .logo {
       width: 130px;
       height: 130px;
       object-fit: contain;
       border-radius: 25px;
     }
-
-    h1 {
-      color: #8054AC;
-      margin-bottom: 10px;
-    }
-
-    p {
-      line-height: 1.9;
-      color: #766783;
-    }
-
-    .btn {
+    h1 { color: #8054AC; }
+    p { line-height: 1.9; color: #766783; }
+    button, .open {
       display: block;
+      width: 100%;
+      border: 0;
       text-decoration: none;
       background: #9B72CF;
       color: white;
       padding: 15px;
       border-radius: 14px;
-      margin-top: 22px;
+      margin-top: 18px;
       font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
     }
-
-    .note {
-      font-size: 13px;
-      margin-top: 20px;
-    }
+    .note { font-size: 13px; margin-top: 20px; }
+    #installBtn { display: none; }
   </style>
 </head>
 
 <body>
   <main class="container">
     <img src="icon-512.png" class="logo" alt="رفيق رمضان">
-
     <h1>رفيق رمضان 🌙</h1>
+    <p>رفيقك في رمضان، في مكان واحد.</p>
 
-    <p>
-      رفيقك في رمضان، في مكان واحد.
-      افتح الموقع واستمتع بتجربتك.
-    </p>
+    <button id="installBtn">تثبيت التطبيق</button>
 
-    <a
-      class="btn"
-      href="/rafiqramadan/"
-    >
+    <a class="open" href="/rafiqramadan/">
       افتح رفيق رمضان
     </a>
 
-    <p class="note">
-      يمكنك إضافة الموقع إلى الشاشة الرئيسية
-      من قائمة المتصفح.
+    <p class="note" id="message">
+      يمكنك تثبيت التطبيق على جهازك والاستمتاع به بسهولة.
     </p>
   </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register(
+        "/rafiqramadan/service-worker.js"
+      );
+    }
+
+    let installPrompt;
+    const installBtn = document.getElementById("installBtn");
+    const message = document.getElementById("message");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installBtn.style.display = "block";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!installPrompt) return;
+
+      installPrompt.prompt();
+      const result = await installPrompt.userChoice;
+
+      if (result.outcome === "accepted") {
+        message.textContent = "تم طلب تثبيت رفيق رمضان.";
+      }
+
+      installPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      message.textContent = "تم تثبيت رفيق رمضان بنجاح 🌙";
+      installBtn.style.display = "none";
+    });
+  </script>
 </body>
 </html>
+

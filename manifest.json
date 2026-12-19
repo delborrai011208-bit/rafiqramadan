@@ -1,0 +1,17 @@
+{
+  "name": "رفيق رمضان",
+  "short_name": "رفيق رمضان",
+  "description": "رفيقك في رمضان",
+  "start_url": "/rafiqramadan/",
+  "scope": "/rafiqramadan/",
+  "display": "standalone",
+  "background_color": "#F6EFFC",
+  "theme_color": "#9B72CF",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
